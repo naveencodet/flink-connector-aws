@@ -436,6 +436,12 @@ under the License.
                 <groupId>org.apache.rat</groupId>
                 <artifactId>apache-rat-plugin</artifactId>
                 <inherited>false</inherited>
+                <configuration>
+                    <excludes combine.children="append">
+                        <!-- Licenses of third-party code bundled into the jars; they can't carry an ASF header. -->
+                        <exclude>**/src/main/resources/META-INF/licenses/LICENSE*</exclude>
+                    </excludes>
+                </configuration>
             </plugin>
 
             <plugin>
